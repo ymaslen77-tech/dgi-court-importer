@@ -37,18 +37,26 @@ test("source discovery does not claim news publication or overwrite existing art
   assert.equal(daily.news.discovery_and_editing.discovery_workflow_is_research_only, true);
   assert.equal(daily.news.discovery_and_editing.do_not_overwrite_previously_published_news, true);
   assert.equal(daily.news.discovery_and_editing.only_count_new_unique_records_in_FINAL_PR_HEAD, true);
-  assert.equal(daily.news.discovery_and_editing.publication_requires_owner_deploy_and_live_URL_HTTP_200, true);
+  assert.equal(daily.news.discovery_and_editing.publication_requires_verified_automatic_deploy_and_live_URL_HTTP_200, true);
   assert.equal(queue.auto_publish_from_this_file, false);
 });
 
-test("all final-head CI is required before a protected merge and owner manually deploys", () => {
+test("all final-head CI is required before a protected merge and controlled automatic deployment", () => {
   assert.equal(daily.release.production_branch, "infra/coolify-russian-vps");
   assert.equal(daily.release.prohibit_direct_push_to_production, true);
   assert.equal(daily.release.final_head_CI.only_current_PR_head_SHA_counts, true);
   assert.equal(daily.release.final_head_CI.no_direct_push_to_protected_branch, true);
   assert.deepEqual(daily.release.final_head_CI.required,
     ["web-checks", "db-checks", "cms-checks", "dgi-approval-policy"]);
-  assert.equal(daily.release.manual_deployment.execute_Coolify_from_ChatGPT, false);
-  assert.equal(daily.release.manual_deployment.published_claims_only_after_live_HTTP_200, true);
+  const deploy = daily.release.controlled_automatic_deployment;
+  assert.equal(deploy.execute_Coolify_from_ChatGPT, true);
+  assert.equal(deploy.protected_environment, "dgi-production");
+  assert.equal(deploy.require_exact_merged_source_SHA, true);
+  assert.equal(deploy.require_finished_deployment_commit_matches, true);
+  assert.equal(deploy.require_all_new_live_news_and_court_urls_and_PDF_SHA256, true);
+  assert.equal(deploy.never_enable_global_push_autodeploy, true);
+  assert.equal(approval.deploy.require_exact_finished_deployment_sha_and_new_live_checks, true);
+  assert.equal(approval.deploy.no_global_push_autodeploy, true);
+  assert.equal(approval.automatic_legal_review.required_confirmations, 3);
   assert.equal(daily.notification.one_daily_summary_for_both_tracks, true);
 });
