@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "project": "dgi-pravo.ru",
   "effective_at": "2026-11-10",
   "decision_model": {
@@ -81,10 +81,10 @@
     "original_act_rights": "Official judicial acts are generally excluded from copyright protection under Russian Civil Code article 1259(6)(1); this does not remove privacy rules.",
     "never_set_approval_fields_fictitiously": true,
     "publication_path": "new_content_only_after_three_source_gate_and_official_full_court_text_pdf_sha256_privacy_checks; existing_verified_court_manifest_remains_as_is; never_direct_push_to_protected_branch",
-    "deploy": "owner_manually_deploys_merged_branch_in_Coolify",
-    "count_live_only_after_owner_deploy_and_HTTP_PDF_check": true,
+    "deploy": "automatic_controlled_Coolify_after_protected_merge_and_CI",
     "daily_verified_target": 10,
-    "daily_target_enforcement": "best_effort; only source-verified acts count; report shortfall and retry; no fabricated PDFs or bypassed checks"
+    "daily_target_enforcement": "best_effort; only source-verified acts count; report shortfall and retry; no fabricated PDFs or bypassed checks",
+    "count_live_only_after_verified_automatic_deploy_and_HTTP_PDF_check": true
   },
   "automatic_seo": {
     "cadence": "weekly",
@@ -116,7 +116,10 @@
     "no_routine_owner_review": true,
     "requires_branch_protection_with_required_ci": true,
     "require_source_evidence_before_legal_release": true,
-    "publication_operator": "owner_manual_Coolify"
+    "publication_operator": "daily_scheduled_task_via_protected_infrastructure",
+    "only_daily_verified_content_auto_deploy": true,
+    "require_exact_finished_deployment_sha_and_new_live_checks": true,
+    "no_global_push_autodeploy": true
   },
   "automatic_legal_review": {
     "automated": true,
